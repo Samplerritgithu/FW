@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block title %}My Wishlist{% endblock %}
+
+{% block content %}
+<style>
+/* Wishlist – Orders Style (Internal CSS) */
+
+.wishlist-wrapper {
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+.wishlist-wrapper h2 {
+    margin-bottom: 20px;
+}
+
+/* List reset */
+.wishlist-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Card style like orders */
+.wishlist-item {
+    background: #fff;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Product text */
+.wishlist-item span {
+    font-size: 16px;
+    font-weight: 600;
+    color: #222;
+}
+
+/* Actions */
+.wishlist-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.wishlist-actions a {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+/* Add to Cart – Highlighted Orange */
+.wishlist-actions a:first-child {
+    background: #ff7a18;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(255, 122, 24, 0.35);
+    transition: all 0.2s ease;
+}
+
+.wishlist-actions a:first-child:hover {
+    background: #e8690f;
+    box-shadow: 0 6px 14px rgba(255, 122, 24, 0.45);
+    transform: translateY(-1px);
+}
+
+/* Remove */
+.wishlist-actions a:last-child {
+    background: #f8d7da;
+    color: #842029;
+}
+
+.wishlist-actions a:last-child:hover {
+    background: #f1bfc4;
+}
+
+/* Empty message */
+.empty-msg {
+    text-align: center;
+    font-size: 18px;
+    color: #777;
+    margin-top: 60px;
+}
+</style>
+
+
+<div class="wishlist-wrapper">
+    <h2>My Wishlist</h2>
+
+    {% if wishlist_items %}
+    <ul class="wishlist-list">
+        {% for item in wishlist_items %}
+        <li class="wishlist-item">
+            <span>
+                {{ item.product.name }} – ₹{{ item.product.price }}
+            </span>
+            <div class="wishlist-actions">
+                <a href="{% url 'FWapp:add_cart' item.product.slug %}">
+                    Add to Cart
+                </a>
+                <a href="{% url 'FWapp:remove_wishlist' item.id %}">
+                    Remove
+                </a>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty-msg">Your wishlist is empty.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/cart.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="cart-container">
+    <h2>My Cart</h2>
+
+    {% if items %}
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.product.price }}</td>
+                <td>
+                    <a href="{% url 'FWapp:remove_cart_item' item.id %}"
+                       class="cart-remove">
+                        <i class="fa-solid fa-trash"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="cart-summary">
+        <div class="cart-total">
+            Total: ₹{{ total_price }}
+        </div>
+
+        <!-- 🔹 AUTH CHECK ADDED HERE -->
+        {% if user.is_authenticated %}
+            <a href="{% url 'FWapp:checkout' %}" class="cart-checkout">
+                Proceed to Checkout
+            </a>
+        {% else %}
+            <button class="cart-checkout" onclick="openCheckoutModal()">
+                Proceed to Checkout
+            </button>
+        {% endif %}
+    </div>
+
+    {% else %}
+    <p class="cart-empty">Your cart is empty.</p>
+    {% endif %}
+</div>
+
+<!-- 🔹 CHECKOUT MODAL (ADDED) -->
+<div id="checkoutModal" class="checkout-modal">
+    <div class="checkout-modal-content">
+        <h3>Continue as</h3>
+
+        <a href="{% url 'FWapp:register' %}" class="btn btn-outline">
+            New User
+        </a>
+
+        <a href="{% url 'FWapp:login' %}?next={% url 'FWapp:cart' %}" class="btn btn-primary">
+            Existing User
+        </a>
+
+        <span class="modal-close" onclick="closeCheckoutModal()">×</span>
+    </div>
+</div>
+
+<!-- 🔹 MODAL SCRIPT (ADDED) -->
+<script>
+function openCheckoutModal() {
+    document.getElementById('checkoutModal').style.display = 'flex';
+}
+
+function closeCheckoutModal() {
+    document.getElementById('checkoutModal').style.display = 'none';
+}
+</script>
+
+{% endblock %}

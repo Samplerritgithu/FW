@@ -1,0 +1,58 @@
+.about-content {
+    padding: 3rem 0;
+}
+
+.content-section {
+    margin-bottom: 2.5rem;
+}
+
+.content-section h2 {
+    font-size: 1.6rem;
+    margin-bottom: 0.75rem;
+}
+
+.content-section p {
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 0.75rem;
+}
+
+.about-list {
+    padding-left: 1.2rem;
+}
+
+.about-list li {
+    margin-bottom: 0.5rem;
+    color: #444;
+}
+.content-section.with-image {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.content-section.reverse {
+    flex-direction: row-reverse;
+}
+
+.content-text {
+    flex: 1;
+}
+
+.content-image {
+    flex: 1;
+}
+
+.content-image img {
+    width: 100%;
+    border-radius: 14px;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .content-section.with-image,
+    .content-section.reverse {
+        flex-direction: column;
+    }
+}

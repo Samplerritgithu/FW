@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}?v=1.0">
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <h1>{{ page_title }}</h1>
+        <p>{{ page_description }}</p>
+    </div>
+</section>
+
+
+<section class="contact-info-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Get In Touch</h2>
+            <p>We're here to help! Reach out to us through any of the following methods.</p>
+        </div>
+        <div class="contact-info-grid">
+            <div class="info-card">
+                <div class="icon">📞</div>
+                <h3>Phone Support</h3>
+                <p>Call us: <a href="tel:+911234567890">+91-1234567890</a></p>
+                <p>Mon-Sat, 10:00 AM - 7:00 PM</p>
+            </div>
+            <div class="info-card">
+                <div class="icon">✉️</div>
+                <h3>Email Us</h3>
+                <p>Send your queries to:</p>
+                <p><a href="mailto:support@furniturestore.com">support@furniturestore.com</a></p>
+            </div>
+            <div class="info-card">
+                <div class="icon">📍</div>
+                <h3>Visit Our Store</h3>
+                <p>123 Furniture Street, Bandra</p>
+                <p>Mumbai, Maharashtra, India</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact-form-section">
+    <div class="container">
+        <div class="form-wrapper">
+            <div class="form-header">
+                <h2>Send Us a Message</h2>
+                <p>Have a question or need assistance? Fill out the form below and we'll get back to you.</p>
+            </div>
+            <form method="post" class="form-content">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="id_name">Full Name</label>
+                    <input type="text" id="id_name" name="name" class="form-control" placeholder="Your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="id_email">Email Address</label>
+                    <input type="email" id="id_email" name="email" class="form-control" placeholder="Your email address" required>
+                </div>
+                <div class="form-group">
+                    <label for="id_phone">Mobile Number</label>
+                    <input type="tel" id="id_phone" name="phone" class="form-control" placeholder="Your mobile number (optional)">
+                </div>
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label for="id_message">Message</label>
+                    <textarea id="id_message" name="message" class="form-control" rows="5" placeholder="Your message" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="map-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Find Us Here</h2>
+            <p>Visit our showroom or find us on the map.</p>
+        </div>
+        <iframe
+            src="https://www.google.com/maps?q=17.4181573,78.4577276&hl=en&z=16&output=embed"
+            width="100%"
+            height="400"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+</section>
+
+{% endblock %}

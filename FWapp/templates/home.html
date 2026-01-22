@@ -1,0 +1,827 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - Premium Furniture Store{% endblock %}
+
+{% block content %}
+{# ============================================================================ #}
+{# WELCOME MODAL #}
+{# ============================================================================ #}
+{% comment %} <div id="welcomeModal" class="welcome-modal">
+    <div class="welcome-modal-overlay"></div>
+    <div class="welcome-modal-content">
+        <h2 class="welcome-title">Welcome to Furniturewala</h2>
+        <p class="welcome-message">
+            If you already have an account, continue shopping from the home page.<br>
+            If you are new here, create an account to get started.
+        </p>
+        <div class="welcome-actions">
+            <a href="{% url 'FWapp:register' %}" class="btn btn-primary">New User</a>
+            <button type="button" class="btn btn-outline" id="existingUserBtn">
+                Existing User
+            </button>
+            
+       
+                    </div>
+    </div>
+</div> {% endcomment %}
+
+{# ============================================================================ #}
+{# HERO SECTION #}
+{# ============================================================================ #}
+<section class="hero-carousel">
+    <div class="carousel-slides">
+        <div class="carousel-slide active">
+            <img src="{% static 'images/image1.png' %}" alt="Luxury Sofas" loading="eager">
+            <div class="carousel-content">
+                <h1>Luxury Sofas</h1>
+                <p>Comfort that defines elegance</p>
+                <a href="{% url 'FWapp:product_list' %}" class="btn btn-primary">Shop Now</a>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <img src="{% static 'images/image2.png' %}" alt="Modern Beds" loading="eager">
+            <div class="carousel-content">
+                <h1>Premium & Elegant</h1>
+                <p>Designed for comfort. Crafted for style.</p>
+                <a href="{% url 'FWapp:product_list' %}" class="btn btn-primary">Explore</a>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <img src="{% static 'images/image3.png' %}" alt="Dining Furniture" loading="eager">
+            <div class="carousel-content">
+                <h1>Dining Collection</h1>
+                <p>Style every gathering</p>
+                <a href="{% url 'FWapp:product_list' %}" class="btn btn-primary">View More</a>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+
+<section class="categories-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Shop by Category</h2>
+            <p>Find the perfect furniture for every room</p>
+        </div>
+        
+        <div class="categories-grid">
+
+
+
+<div class="categories-grid static-categories">
+    <a href="{% url 'FWapp:category_products' 'sofas' %}" class="category-card">
+        <div class="category-placeholder">🛋️</div>
+        <h3>Sofas</h3>
+        <p>Stylish and comfortable seating</p>
+    </a>
+
+    <a href="{% url 'FWapp:category_products' 'sofas' %}" class="category-card">
+        <div class="category-placeholder">🛋️</div>
+        <h3>Sofa Cum Beds</h3>
+        <p>Smart seating with sleeping comfort</p>
+    </a>
+
+    <a href="{% url 'FWapp:category_products' 'sofas' %}" class="category-card">
+        <div class="category-placeholder">💺</div>
+        <h3>Recliners</h3>
+        <p>Relax in ultimate comfort</p>
+    </a>
+
+    <a href="{% url 'FWapp:category_products' 'beds' %}" class="category-card">
+        <div class="category-placeholder">🛏️</div>
+        <h3>Beds</h3>
+        <p>Designed for restful sleep</p>
+    </a>
+
+    <a href="{% url 'FWapp:category_products' 'storage' %}" class="category-card">
+        <div class="category-placeholder">🚪</div>
+        <h3>Wardrobes</h3>
+        <p>Organized and elegant storage</p>
+    </a>
+
+    <a href="{% url 'FWapp:category_products' 'dining' %}" class="category-card">
+        <div class="category-placeholder">🍽️</div>
+        <h3>Dining Table Sets</h3>
+        <p>Perfect for family gatherings</p>
+    </a>
+
+    <a href="{% url 'FWapp:category_products' 'others' %}" class="category-card">
+        <div class="category-placeholder">📺</div>
+        <h3>TV Units</h3>
+        <p>Modern entertainment solutions</p>
+    </a>
+
+    <a href="{% url 'FWapp:category_products' 'chairs' %}" class="category-card">
+        <div class="category-placeholder">🪑</div>
+        <h3>Lounge Chairs</h3>
+        <p>Comfortable accent seating</p>
+    </a>
+
+    <a href="{% url 'FWapp:category_products' 'storage' %}" class="category-card">
+        <div class="category-placeholder">📚</div>
+        <h3>Bookshelves</h3>
+        <p>Display and organize with style</p>
+    </a>
+
+    <a href="{% url 'FWapp:category_products' 'storage' %}" class="category-card">
+        <div class="category-placeholder">👟</div>
+        <h3>Shoe Racks</h3>
+        <p>Keep footwear neatly stored</p>
+    </a>
+
+    <a href="{% url 'FWapp:category_products' 'chairs' %}" class="category-card">
+        <div class="category-placeholder">🧑‍💻</div>
+        <h3>Study Furniture</h3>
+        <p>Functional study solutions</p>
+    </a>
+
+    <a href="{% url 'FWapp:category_products' 'beds' %}" class="category-card">
+        <div class="category-placeholder">🛌</div>
+        <h3>Mattresses</h3>
+        <p>Supportive and comfortable sleep</p>
+    </a>
+</div>
+
+
+
+
+</section>
+{% if main_categories %}
+<section class="cat-static-container">
+    <div class="cat-row">
+        {% for category in main_categories %}
+        <div class="cat-card">
+            <a href="{% url 'FWapp:category_products' category.slug %}" class="cat-link">
+                <div class="cat-image-wrapper">
+                    {% if category.image %}
+                        <img src="{{ category.image.url }}" alt="{{ category.name }}">
+                    {% else %}
+                        <div class="cat-placeholder">🪑</div>
+                    {% endif %}
+                </div>
+                <h3 class="cat-title">{{ category.name }}</h3>
+            </a>
+            
+            <div class="cat-details">
+                <input type="checkbox" id="rm-{{ forloop.counter }}" class="read-more-state">
+                <div class="cat-desc">
+                    <span class="desc-short">{{ category.description|truncatewords:4 }}</span>
+                    <span class="desc-full">{{ category.description }}</span>
+                </div>
+                <label for="rm-{{ forloop.counter }}" class="read-more-trigger"></label>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+
+
+<section class="featured-showcase">
+    <div class="container">
+
+
+        <div class="category-row-header">
+            <h2 class="category-row-title">Deals On Select Categories</h2>
+        </div>
+<div class="custom-banner-section">
+    <div class="custom-banner-grid">
+        <div class="banner-card-v2">
+            <img src="{% static 'images/23.png' %}" alt="Main Banner" loading="eager">
+            <div class="banner-arrow-v2">↗</div>
+        </div>
+
+        <div class="banner-card-v2">
+            <img src="{% static 'images/24.png' %}" alt="Special Sale Banner" loading="eager">
+            <div class="banner-arrow-v2">↗</div>
+        </div>
+
+        <div class="banner-card-v2">
+            <img src="{% static 'images/26.jpg' %}" alt="New Arrivals Banner" loading="eager">
+            <div class="banner-arrow-v2">↗</div>
+        </div>
+    </div>
+</div>
+
+
+  
+
+        
+        {# ===== DINING DEALS ROW ===== #}
+        <div class="category-row">
+            <div class="category-row-header">
+                <h2 class="category-row-title">Discover Dining Deals</h2>
+                <a href="#" class="view-all-link">View All →</a>
+            </div>
+            <div class="product-showcase-grid">
+                <div class="showcase-card">
+                    <div class="showcase-image">
+                        <img src="{% static 'images/Dining Table.jpg' %}" alt="Classic Dining Table Set" loading="eager">
+                        <span class="discount-tag">56% OFF</span>
+                    </div>
+                    <div class="showcase-details">
+                        <span class="showcase-brand">FurnitureWala</span>
+                        <h3 class="showcase-name">Classic Wooden Dining Set</h3>
+                        <div class="showcase-pricing">
+                            <span class="sale-price">₹24,999</span>
+                            <span class="original-price">₹56,999</span>
+                            <span class="discount-percent">56% OFF</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <div class="showcase-image">
+                        <img src="{% static 'images/Dining Table 2.jpg' %}" alt="Modern Dining Table" loading="eager">
+                        <span class="discount-tag">42% OFF</span>
+                    </div>
+                    <div class="showcase-details">
+                        <span class="showcase-brand">FurnitureWala</span>
+                        <h3 class="showcase-name">Modern Glass Top Dining</h3>
+                        <div class="showcase-pricing">
+                            <span class="sale-price">₹32,499</span>
+                            <span class="original-price">₹55,999</span>
+                            <span class="discount-percent">42% OFF</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <div class="showcase-image">
+                        <img src="{% static 'images/Dining Table 3.jpg' %}" alt="Elegant Dining Set" loading="eager">
+                        <span class="discount-tag">38% OFF</span>
+                    </div>
+                    <div class="showcase-details">
+                        <span class="showcase-brand">FurnitureWala</span>
+                        <h3 class="showcase-name">Elegant 6-Seater Table</h3>
+                        <div class="showcase-pricing">
+                            <span class="sale-price">₹41,999</span>
+                            <span class="original-price">₹67,999</span>
+                            <span class="discount-percent">38% OFF</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <div class="showcase-image">
+                        <img src="{% static 'images/Dining Table 4.jpg' %}" alt="Compact Dining Table" loading="eager">
+                        <span class="discount-tag">50% OFF</span>
+                    </div>
+                    <div class="showcase-details">
+                        <span class="showcase-brand">FurnitureWala</span>
+                        <h3 class="showcase-name">Compact 4-Seater Set</h3>
+                        <div class="showcase-pricing">
+                            <span class="sale-price">₹18,499</span>
+                            <span class="original-price">₹36,999</span>
+                            <span class="discount-percent">50% OFF</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="single-banner">
+            <img src="{% static 'images/101.png' %}" alt="Promotional Banner" loading="eager">
+        </div>
+
+        {# ===== SOFAS ROW ===== #}
+        <div class="category-row">
+            <div class="category-row-header">
+                <h2 class="category-row-title">Premium Sofas</h2>
+                <a href="#" class="view-all-link">View All →</a>
+            </div>
+            <div class="product-showcase-grid">
+                <div class="showcase-card">
+                    <div class="showcase-image">
+                        <img src="{% static 'images/Sofa 2.jpg' %}" alt="Luxury Sofa" loading="eager">
+                        <span class="discount-tag">45% OFF</span>
+                    </div>
+                    <div class="showcase-details">
+                        <span class="showcase-brand">FurnitureWala</span>
+                        <h3 class="showcase-name">Luxury L-Shape Sofa</h3>
+                        <div class="showcase-pricing">
+                            <span class="sale-price">₹54,999</span>
+                            <span class="original-price">₹99,999</span>
+                            <span class="discount-percent">45% OFF</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <div class="showcase-image">
+                        <img src="{% static 'images/sofa 3.jpg' %}" alt="3-Seater Sofa" loading="eager">
+                        <span class="discount-tag">35% OFF</span>
+                    </div>
+                    <div class="showcase-details">
+                        <span class="showcase-brand">FurnitureWala</span>
+                        <h3 class="showcase-name">Classic 3-Seater Sofa</h3>
+                        <div class="showcase-pricing">
+                            <span class="sale-price">₹38,999</span>
+                            <span class="original-price">₹59,999</span>
+                            <span class="discount-percent">35% OFF</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <div class="showcase-image">
+                        <img src="{% static 'images/sofa 4.jpg' %}" alt="Modern Sofa" loading="eager">
+                        <span class="discount-tag">52% OFF</span>
+                    </div>
+                    <div class="showcase-details">
+                        <span class="showcase-brand">FurnitureWala</span>
+                        <h3 class="showcase-name">Modern Velvet Sofa</h3>
+                        <div class="showcase-pricing">
+                            <span class="sale-price">₹42,999</span>
+                            <span class="original-price">₹89,999</span>
+                            <span class="discount-percent">52% OFF</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <div class="showcase-image">
+                        <img src="{% static 'images/sofa 5.jpg' %}" alt="Chesterfield Sofa" loading="eager">
+                        <span class="discount-tag">40% OFF</span>
+                    </div>
+                    <div class="showcase-details">
+                        <span class="showcase-brand">FurnitureWala</span>
+                        <h3 class="showcase-name">Chesterfield Premium</h3>
+                        <div class="showcase-pricing">
+                            <span class="sale-price">₹71,999</span>
+                            <span class="original-price">₹1,19,999</span>
+                            <span class="discount-percent">40% OFF</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+      
+
+
+
+            <div class="banner-row">
+                <!-- Left big banner -->
+                <div class="banner-left">
+                    <img src="{% static 'images/4.jpg' %}" alt="Banner Left" loading="eager">
+                </div>
+
+                <!-- Right side banners -->
+                <div class="banner-right">
+                    <div class="banner-small">
+                        <img src="{% static 'images/6.jpg' %}" alt="Banner Right Top" loading="eager">
+                    </div>
+
+                    <div class="banner-small">
+                        <img src="{% static 'images/9.jpg' %}" alt="Banner Right Bottom" loading="eager">
+                    </div>
+                </div>
+            </div>
+
+
+
+ 
+        {# ===== LOUNGE CHAIRS ROW ===== #}
+        <div class="category-row">
+            <div class="category-row-header">
+                <h2 class="category-row-title">Explore Lounge Chairs</h2>
+                <a href="#" class="view-all-link">View All →</a>
+            </div>
+            <div class="product-showcase-grid">
+                <div class="showcase-card">
+                    <div class="showcase-image">
+                        <img src="{% static 'images/chair.jpg' %}" alt="Accent Lounge Chair" loading="eager">
+                        <span class="discount-tag">48% OFF</span>
+                    </div>
+                    <div class="showcase-details">
+                        <h3 class="showcase-name">Accent Lounge Chair</h3>
+                        <div class="showcase-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="review-count">(97 reviews)</span>
+                        </div>
+                        <div class="showcase-pricing">
+                            <span class="sale-price">₹12,999</span>
+                            <span class="original-price">₹24,999</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <div class="showcase-image">
+                        <img src="{% static 'images/Rec.jpg' %}" alt="Premium Recliner" loading="eager">
+                        <span class="discount-tag">55% OFF</span>
+                    </div>
+                    <div class="showcase-details">
+                        <h3 class="showcase-name">Premium Recliner Chair</h3>
+                        <div class="showcase-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="review-count">(178 reviews)</span>
+                        </div>
+                        <div class="showcase-pricing">
+                            <span class="sale-price">₹22,499</span>
+                            <span class="original-price">₹49,999</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <div class="showcase-image">
+                        <img src="{% static 'images/rec 2.jpg' %}" alt="Ergonomic Recliner" loading="eager">
+                        <span class="discount-tag">33% OFF</span>
+                    </div>
+                    <div class="showcase-details">
+                        <h3 class="showcase-name">Ergonomic Recliner</h3>
+                        <div class="showcase-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="review-count">(134 reviews)</span>
+                        </div>
+                        <div class="showcase-pricing">
+                            <span class="sale-price">₹26,999</span>
+                            <span class="original-price">₹39,999</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <div class="showcase-image">
+                        <img src="{% static 'images/Sofa 6.jpg' %}" alt="Wingback Chair" loading="eager">
+                        <span class="discount-tag">44% OFF</span>
+                    </div>
+                    <div class="showcase-details">
+                        <h3 class="showcase-name">Classic Wingback Chair</h3>
+                        <div class="showcase-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="review-count">(86 reviews)</span>
+                        </div>
+                        <div class="showcase-pricing">
+                            <span class="sale-price">₹16,999</span>
+                            <span class="original-price">₹29,999</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {# ===== WARDROBES ROW ===== #}
+        <div class="category-row">
+            <div class="category-row-header">
+                <h2 class="category-row-title">Wardrobes</h2>
+                <a href="#" class="view-all-link">View All →</a>
+            </div>
+            <div class="product-showcase-grid">
+                <div class="showcase-card">
+                    <div class="showcase-image">
+                        <img src="{% static 'images/wardrobe.jpg' %}" alt="3-Door Wardrobe" loading="eager">
+                        <span class="discount-tag">60% OFF</span>
+                    </div>
+                    <div class="showcase-details">
+                        <h3 class="showcase-name">3-Door Sliding Wardrobe</h3>
+                        <div class="showcase-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="review-count">(267 reviews)</span>
+                        </div>
+                        <div class="showcase-pricing">
+                            <span class="sale-price">₹35,999</span>
+                            <span class="original-price">₹89,999</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <div class="showcase-image">
+                        <img src="{% static 'images/wardrobe 2.jpg' %}" alt="2-Door Wardrobe" loading="eager">
+                        <span class="discount-tag">47% OFF</span>
+                    </div>
+                    <div class="showcase-details">
+                        <h3 class="showcase-name">Compact 2-Door Wardrobe</h3>
+                        <div class="showcase-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="review-count">(142 reviews)</span>
+                        </div>
+                        <div class="showcase-pricing">
+                            <span class="sale-price">₹21,999</span>
+                            <span class="original-price">₹41,499</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <div class="showcase-image">
+                        <img src="{% static 'images/wardrobe 3.jpg' %}" alt="Mirror Wardrobe" loading="eager">
+                        <span class="discount-tag">38% OFF</span>
+                    </div>
+                    <div class="showcase-details">
+                        <h3 class="showcase-name">Mirror Door Wardrobe</h3>
+                        <div class="showcase-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="review-count">(198 reviews)</span>
+                        </div>
+                        <div class="showcase-pricing">
+                            <span class="sale-price">₹45,999</span>
+                            <span class="original-price">₹73,999</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <div class="showcase-image">
+                        <img src="{% static 'images/wardrobe 4.jpg' %}" alt="Walk-in Wardrobe" loading="eager">
+                        <span class="discount-tag">52% OFF</span>
+                    </div>
+                    <div class="showcase-details">
+                        <h3 class="showcase-name">Premium Walk-in Closet</h3>
+                        <div class="showcase-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="review-count">(89 reviews)</span>
+                        </div>
+                        <div class="showcase-pricing">
+                            <span class="sale-price">₹78,999</span>
+                            <span class="original-price">₹1,64,999</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {# View All Products Link #}
+        <div class="section-footer">
+            <a href="{% url 'FWapp:product_list' %}" class="btn btn-primary btn-lg">Explore All Products →</a>
+        </div>
+    </div>
+</section>
+
+
+<section class="features-section">
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Free Delivery</h3>
+                <p>On orders above ₹10,000</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <h3>Easy Returns</h3>
+                <p>30-day return policy</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Quality Assured</h3>
+                <p>Premium materials guaranteed</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💳</div>
+                <h3>Secure Payment</h3>
+                <p>Safe & encrypted checkout</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="testimonials-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Our Customers Say</h2>
+            <p>Real reviews from real customers</p>
+        </div>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Excellent quality furniture at great prices. The delivery was smooth and the setup team was very professional."</p>
+                <div class="customer-info">
+                    <strong>Priya Sharma</strong>
+                    <span>Mumbai</span>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Love my new sofa! It's exactly what I was looking for. The website made it easy to browse and order."</p>
+                <div class="customer-info">
+                    <strong>Rahul Verma</strong>
+                    <span>Delhi</span>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Great customer service! They helped me choose the perfect dining table for my family. Highly recommended!"</p>
+                <div class="customer-info">
+                    <strong>Anjali Patel</strong>
+                    <span>Bangalore</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Ready to Transform Your Home?</h2>
+            <p>Explore our collection and find furniture that matches your style</p>
+            <a href="{% url 'FWapp:product_list' %}" class="btn btn-primary btn-lg btn-rounded">Start Shopping</a>
+        </div>
+    </div>
+</section>
+
+{# ============================================================================ #}
+{# WHATSAPP CHAT INTEGRATION #}
+{# ============================================================================ #}
+<div id="whatsappChatWidget" class="whatsapp-widget">
+    <div id="whatsappChatButton" class="whatsapp-button">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="currentColor"/>
+        </svg>
+        <span class="whatsapp-badge" id="unreadBadge" style="display: none;">0</span>
+    </div>
+    
+    <div id="whatsappChatModal" class="whatsapp-modal">
+        <div class="whatsapp-modal-header">
+            <div class="whatsapp-header-info">
+                <div class="whatsapp-avatar">💬</div>
+                <div>
+                    <h3>FurnitureWala Support</h3>
+                    <p class="whatsapp-status">Online</p>
+                </div>
+            </div>
+            <button id="closeWhatsAppChat" class="whatsapp-close-btn">&times;</button>
+        </div>
+        
+        <div id="whatsappChatMessages" class="whatsapp-messages">
+            <div class="whatsapp-welcome-msg">
+                <p>👋 Hi! How can we help you today?</p>
+            </div>
+        </div>
+        
+        <div class="whatsapp-input-container">
+            <input type="text" id="whatsappMessageInput" class="whatsapp-input" placeholder="Type a message..." />
+            <button id="whatsappSendButton" class="whatsapp-send-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="currentColor"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/whatsapp-chat.css' %}">
+<style>
+.welcome-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+.welcome-modal-content {
+    position: relative;
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    max-width: 500px;
+    width: 90%;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    z-index: 10001;
+}
+
+.welcome-title {
+    color: var(--primary-color);
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+}
+
+.welcome-message {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: var(--spacing-lg);
+}
+
+.welcome-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.welcome-actions .btn {
+    min-width: 150px;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-size: 1rem;
+}
+
+.welcome-modal.hidden {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .welcome-modal-content {
+        padding: var(--spacing-lg);
+        width: 95%;
+    }
+
+    .welcome-title {
+        font-size: 1.75rem;
+    }
+
+    .welcome-message {
+        font-size: 1rem;
+    }
+
+    .welcome-actions {
+        flex-direction: column;
+    }
+
+    .welcome-actions .btn {
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/whatsapp-chat.js' %}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    // Cookie helper functions (persists through Ctrl+F5)
+    function setCookie(name, value, days) {
+        const expires = new Date();
+        expires.setTime(expires.getTime() + (days * 24 * 60 * 60 * 1000));
+        document.cookie = name + '=' + value + ';expires=' + expires.toUTCString() + ';path=/';
+    }
+
+    function getCookie(name) {
+        const nameEQ = name + '=';
+        const ca = document.cookie.split(';');
+        for (let i = 0; i < ca.length; i++) {
+            let c = ca[i];
+            while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+            if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+        }
+        return null;
+    }
+
+    const welcomeModal = document.getElementById('welcomeModal');
+    const existingUserBtn = document.getElementById('existingUserBtn');
+
+    if (!welcomeModal) return;
+
+    // Check if modal was already shown (using cookie - persists through Ctrl+F5)
+    if (getCookie('welcomeModalShown') === 'true') {
+        welcomeModal.style.display = 'none';
+        return;
+    }
+
+    // Show modal ONCE
+    welcomeModal.style.display = 'flex';
+
+    // Mark as shown immediately using cookie (persists 30 days, survives Ctrl+F5)
+    setCookie('welcomeModalShown', 'true', 30);
+
+    // Function to close modal
+    function closeModal() {
+        welcomeModal.style.display = 'none';
+    }
+
+    // Existing User button → close modal
+    if (existingUserBtn) {
+        existingUserBtn.addEventListener('click', function () {
+            closeModal();
+        });
+    }
+
+    // Optional: close on overlay click
+    const overlay = welcomeModal.querySelector('.welcome-modal-overlay');
+    if (overlay) {
+        overlay.addEventListener('click', function () {
+            closeModal();
+        });
+    }
+});
+</script>
+{% endblock %}
+
+
+
+
+
+

@@ -1,0 +1,50 @@
+.orders-container {
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+.order-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+.order-header,
+.order-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.order-items li {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.orders-table th,
+.orders-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.status {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+.status.pending { background: #fff3cd; }
+.status.confirmed { background: #d8f1d1; }
+.status.processing { background: #cce5ff; }
+.status.shipped { background: #d4edda; }
+.status.delivered { background: #c3e6cb; }
+.status.cancelled { background: #f8d7da; }

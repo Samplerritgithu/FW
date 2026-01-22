@@ -1,0 +1,250 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ category.name }} - Premium Furniture Store{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/product_list.css' %}">
+<style>
+/* Quick View Modal */
+#productQuickViewModal.pqv-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#productQuickViewModal.pqv-modal.active {
+    display: flex;
+}
+
+.pqv-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    top: 0;
+    left: 0;
+}
+
+.pqv-dialog {
+    position: relative;
+    background: #fff;
+    border-radius: 10px;
+    max-width: 800px;
+    width: 90%;
+    display: flex;
+    flex-direction: row; /* Image left, content right */
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+.pqv-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.pqv-body {
+    display: flex;
+    width: 100%;
+    min-height: 400px; /* Forces a minimum height for the modal */
+    background: #fff;
+}
+.pqv-body .pqv-image-container {
+    width: 50%;
+    display: flex;
+    justify-content: center; /* Centers image horizontally */
+    align-items: center;     /* Centers image vertically */
+    background-color: #f9f9f9; /* Light grey to show background if image is small */
+    padding: 20px;
+    border-right: 1px solid #ddd;
+}
+
+.pqv-body img#pqvImage {
+    max-width: 100%;
+    max-height: 350px; /* Limits the height so it doesn't push the modal too long */
+    width: auto;
+    height: auto;
+    object-fit: contain; /* Ensures the whole image is visible without cropping */
+    display: block;
+}
+
+/* Adjust the content side to match */
+.pqv-body .pqv-content {
+    padding: 30px;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.pqv-body .pqv-content h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.pqv-body .pqv-content p {
+    margin: 5px 0;
+    line-height: 1.5;
+}
+
+.pqv-body .pqv-content p#pqvPrice {
+    font-weight: bold;
+    color: #e74c3c;
+    margin-top: 10px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>{{ category.name }}</h1>
+        <p>{{ category.description }}</p>
+    </div>
+</section>
+
+<section class="products-listing">
+    <div class="container">
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <a href="{% url 'FWapp:product_detail' product.slug %}"
+                   class="product-quickview-trigger"
+                   data-detail-url="{% url 'FWapp:product_detail_json' product.slug %}">
+                    <div class="product-image">
+                        {% if product.images.all %}
+                            {% with product.images.first as first_image %}
+                                <img src="{{ first_image.image.url }}" alt="{{ first_image.alt_text|default:product.name }}">
+                            {% endwith %}
+                        {% else %}
+                            <div class="image-placeholder">🪑</div>
+                        {% endif %}
+                    </div>
+                    <div class="product-info">
+                        <h3>{{ product.name }}</h3>
+                        <div class="product-price">
+                            <span class="current-price">₹{{ product.price }}</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <p>No products available in this category yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Quick View Modal -->
+<div id="productQuickViewModal" class="pqv-modal" aria-hidden="true">
+    <div class="pqv-overlay" data-close="true"></div>
+    <div class="pqv-dialog">
+        <button type="button" class="pqv-close" data-close="true">&times;</button>
+        <div class="pqv-body">
+            <div class="pqv-image-container">
+                <img id="pqvImage" src="" alt="">
+            </div>
+            <div class="pqv-content">
+                <h2 id="pqvTitle"></h2>
+                <p id="pqvCategory"></p>
+                <p id="pqvPrice"></p>
+                <p id="pqvDesc"></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(() => {
+    const modal = document.getElementById("productQuickViewModal");
+    if (!modal) return;
+
+    const imgEl = document.getElementById("pqvImage");
+    const titleEl = document.getElementById("pqvTitle");
+    const categoryEl = document.getElementById("pqvCategory");
+    const priceEl = document.getElementById("pqvPrice");
+    const descEl = document.getElementById("pqvDesc");
+
+    function openModal() {
+        modal.classList.add("active"); // <-- fixed class
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+        modal.classList.remove("active"); // <-- fixed class
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+    }
+
+    async function loadProduct(url) {
+        // Loading state
+        titleEl.textContent = "Loading...";
+        categoryEl.textContent = "";
+        priceEl.textContent = "";
+        descEl.textContent = "";
+        imgEl.removeAttribute("src");
+        imgEl.setAttribute("alt", "");
+
+        try {
+            const res = await fetch(url, { headers: { "Accept": "application/json" } });
+            if (!res.ok) throw new Error("Failed to load product");
+            const data = await res.json();
+
+            titleEl.textContent = data.name || "";
+            categoryEl.textContent = data.category ? `Category: ${data.category}` : "";
+            priceEl.textContent = data.price ? `Price: ₹${data.price}` : "";
+            descEl.textContent = data.description || "";
+
+            if (data.image) {
+                imgEl.src = data.image;
+                imgEl.alt = data.name || "Product image";
+            }
+        } catch (err) {
+            titleEl.textContent = "Could not load product";
+            descEl.textContent = "Please try again.";
+            console.error(err);
+        }
+    }
+
+    // Click handler for product cards
+    document.addEventListener("click", async (e) => {
+        const trigger = e.target.closest(".product-quickview-trigger");
+        if (!trigger) return;
+
+        e.preventDefault();
+        const url = trigger.getAttribute("data-detail-url");
+        if (!url) return;
+
+        openModal();
+        await loadProduct(url);
+    });
+
+    // Close modal
+    modal.addEventListener("click", (e) => {
+        if (e.target.dataset.close === "true" || e.target.classList.contains("pqv-overlay")) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("active")) closeModal();
+    });
+})();
+</script>
+{% endblock %}

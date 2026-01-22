@@ -1,0 +1,225 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+{% endblock %}
+
+{% block content %}
+
+<div class="checkout-container">
+    <h2>Checkout</h2>
+
+    {% if items %}
+    <table class="checkout-table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.product.price }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="checkout-summary">
+        <h3>Total Amount: ₹{{ total_price }}</h3>
+
+        <button class="btn btn-primary" id="razorpayPaymentBtn" onclick="initiateRazorpayPayment()">
+            Pay with Razorpay
+        </button>
+
+        <button class="btn btn-secondary" onclick="placeOrder()" style="margin-top: 10px;">
+            Place Order (Without Payment)
+        </button>
+    </div>
+
+    {% else %}
+    <p>Your cart is empty.</p>
+    {% endif %}
+</div>
+
+<script>
+// Razorpay Payment Integration
+function initiateRazorpayPayment() {
+    const paymentBtn = document.getElementById('razorpayPaymentBtn');
+    paymentBtn.disabled = true;
+    paymentBtn.textContent = 'Processing...';
+    
+    // Create Razorpay order
+    fetch("{% url 'FWapp:create_razorpay_order' %}", {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": getCookie('csrftoken'),
+            "Content-Type": "application/json"
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Initialize Razorpay checkout
+            const options = {
+                "key": data.key_id,
+                "amount": data.amount,
+                "currency": data.currency,
+                "name": "FurnitureWala",
+                "description": "Order Payment",
+                "order_id": data.order_id,
+                "handler": function (response) {
+                    // Payment successful
+                    handlePaymentSuccess(response);
+                },
+                "prefill": {
+                    "name": "{{ user.get_full_name|default:user.username }}",
+                    "email": "{{ user.email }}",
+                    "contact": ""
+                },
+                "theme": {
+                    "color": "#25D366"
+                },
+                "modal": {
+                    "ondismiss": function() {
+                        paymentBtn.disabled = false;
+                        paymentBtn.textContent = 'Pay with Razorpay';
+                    }
+                }
+            };
+            
+            const rzp = new Razorpay(options);
+            rzp.on('payment.failed', function (response) {
+                handlePaymentFailure(response);
+            });
+            rzp.open();
+        } else {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: data.error || 'Failed to initialize payment'
+            });
+            paymentBtn.disabled = false;
+            paymentBtn.textContent = 'Pay with Razorpay';
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: 'Network error. Please try again.'
+        });
+        paymentBtn.disabled = false;
+        paymentBtn.textContent = 'Pay with Razorpay';
+    });
+}
+
+function handlePaymentSuccess(response) {
+    // Send payment details to backend
+    fetch("{% url 'FWapp:razorpay_payment_success' %}", {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": getCookie('csrftoken'),
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            Swal.fire({
+                icon: 'success',
+                title: 'Payment Successful!',
+                text: 'Your order has been placed successfully.',
+                confirmButtonText: 'View Orders'
+            }).then(() => {
+                window.location.href = "{% url 'FWapp:user_orders' %}";
+            });
+        } else {
+            Swal.fire({
+                icon: 'error',
+                title: 'Payment Error',
+                text: data.error || 'Failed to process payment'
+            });
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: 'Failed to verify payment. Please contact support.'
+        });
+    });
+}
+
+function handlePaymentFailure(response) {
+    Swal.fire({
+        icon: 'error',
+        title: 'Payment Failed',
+        text: response.error.description || 'Payment could not be processed. Please try again.',
+        confirmButtonText: 'OK'
+    }).then(() => {
+        window.location.href = "{% url 'FWapp:razorpay_payment_failure' %}?error=" + encodeURIComponent(response.error.description || 'Payment failed');
+    });
+}
+
+// Place order without payment (for testing or COD)
+function placeOrder() {
+    fetch("{% url 'FWapp:place_order' %}", {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": getCookie('csrftoken')
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            Swal.fire({
+                icon: 'success',
+                title: 'Order Placed!',
+                text: 'Your order has been placed successfully.',
+                confirmButtonText: 'View Orders'
+            }).then(() => {
+                window.location.href = "{% url 'FWapp:user_orders' %}";
+            });
+        } else {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: data.message
+            });
+        }
+    });
+}
+
+// Helper function to get CSRF token
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+</script>
+
+{% endblock %}

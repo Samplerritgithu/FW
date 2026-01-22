@@ -1,0 +1,145 @@
+/* ===============================
+   Checkout Page Styles
+   =============================== */
+
+.checkout-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.checkout-container h2 {
+    margin-bottom: 25px;
+    font-size: 26px;
+    font-weight: 600;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* ===============================
+   Checkout Table
+   =============================== */
+
+.checkout-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 25px;
+}
+
+.checkout-table thead {
+    background: #f5f5f5;
+}
+
+.checkout-table th,
+.checkout-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.checkout-table th {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #555;
+}
+
+.checkout-table td {
+    font-size: 15px;
+    color: #333;
+}
+
+/* ===============================
+   Summary Section
+   =============================== */
+
+.checkout-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fafafa;
+    padding: 20px;
+    border-radius: 6px;
+    border: 1px solid #eee;
+}
+
+.checkout-summary h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #222;
+}
+
+/* ===============================
+   Buttons
+   =============================== */
+
+.checkout-summary .btn {
+    padding: 12px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #111827;
+    color: #fff;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: #000000;
+}
+
+/* ===============================
+   Empty State
+   =============================== */
+
+.checkout-container p {
+    text-align: center;
+    font-size: 16px;
+    color: #777;
+}
+
+/* ===============================
+   Responsive
+   =============================== */
+
+@media (max-width: 768px) {
+    .checkout-table thead {
+        display: none;
+    }
+
+    .checkout-table,
+    .checkout-table tbody,
+    .checkout-table tr,
+    .checkout-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .checkout-table tr {
+        margin-bottom: 15px;
+        background: #fff;
+        border-radius: 6px;
+        box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+        padding: 10px;
+    }
+
+    .checkout-table td {
+        border: none;
+        padding: 8px 10px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .checkout-summary {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}

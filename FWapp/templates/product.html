@@ -1,0 +1,523 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{% if action == 'edit' %}Edit Product{% elif action == 'delete' %}Delete Product{% else %}Add New Product{% endif %} - Seller{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/product.css' %}">
+{% endblock %}
+
+{% block content %}
+{% if action == 'create' %}
+<section class="product-form-section">
+    <div class="container">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Add New Product</h2>
+                <p>Fill in the product details below. You can upload multiple images.</p>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data" class="product-form">
+                {% csrf_token %}
+
+                {# Basic Information #}
+                <div class="form-section">
+                    <h3>Basic Information</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.name.id_for_label }}">Product Name *</label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                                <div class="error-message">{{ form.name.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.sku.id_for_label }}">SKU *</label>
+                            {{ form.sku }}
+                            {% if form.sku.errors %}
+                                <div class="error-message">{{ form.sku.errors }}</div>
+                            {% endif %}
+                            <small class="form-help">{{ form.sku.help_text }}</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.category.id_for_label }}">Category *</label>
+                        <div class="category-select-wrapper">
+                            {{ form.category }}
+                            <button type="button" class="btn-add-category" id="addCategoryBtn" title="Add New Category">
+                                ➕
+                            </button>
+                        </div>
+                        {% if form.category.errors %}
+                            <div class="error-message">{{ form.category.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.short_description.id_for_label }}">Short Description</label>
+                        {{ form.short_description }}
+                        {% if form.short_description.errors %}
+                            <div class="error-message">{{ form.short_description.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.description.id_for_label }}">Description *</label>
+                        {{ form.description }}
+                        {% if form.description.errors %}
+                            <div class="error-message">{{ form.description.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {# Pricing #}
+                <div class="form-section">
+                    <h3>Pricing</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.price.id_for_label }}">Price *</label>
+                            {{ form.price }}
+                            {% if form.price.errors %}
+                                <div class="error-message">{{ form.price.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.compare_price.id_for_label }}">Compare Price (Original)</label>
+                            {{ form.compare_price }}
+                            {% if form.compare_price.errors %}
+                                <div class="error-message">{{ form.compare_price.errors }}</div>
+                            {% endif %}
+                            <small class="form-help">{{ form.compare_price.help_text }}</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.cost_price.id_for_label }}">Cost Price</label>
+                            {{ form.cost_price }}
+                            {% if form.cost_price.errors %}
+                                <div class="error-message">{{ form.cost_price.errors }}</div>
+                            {% endif %}
+                            <small class="form-help">{{ form.cost_price.help_text }}</small>
+                        </div>
+                    </div>
+                </div>
+
+                {# Inventory #}
+                <div class="form-section">
+                    <h3>Inventory</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.stock_quantity.id_for_label }}">Stock Quantity *</label>
+                            {{ form.stock_quantity }}
+                            {% if form.stock_quantity.errors %}
+                                <div class="error-message">{{ form.stock_quantity.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label>
+                                {{ form.is_in_stock }}
+                                In Stock
+                            </label>
+                            {% if form.is_in_stock.errors %}
+                                <div class="error-message">{{ form.is_in_stock.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                {# Images #}
+                <div class="form-section">
+                    <h3>Product Images</h3>
+                    
+                    <div class="form-group">
+                        <label for="id_images">Upload Images</label>
+                        <input type="file" name="images" id="id_images" 
+                               class="form-control" multiple accept="image/*">
+                        <small class="form-help">You can select multiple images. First image will be the primary image.</small>
+                    </div>
+                </div>
+
+                {# Status & SEO #}
+                <div class="form-section">
+                    <h3>Status & SEO</h3>
+                    
+                    <div class="form-row checkbox-row">
+                        <div class="form-group checkbox-group">
+                            <label>
+                                {{ form.is_active }}
+                                Active (Visible to customers)
+                            </label>
+                            {% if form.is_active.errors %}
+                                <div class="error-message">{{ form.is_active.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label>
+                                {{ form.is_featured }}
+                                Featured Product
+                            </label>
+                            {% if form.is_featured.errors %}
+                                <div class="error-message">{{ form.is_featured.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.meta_title.id_for_label }}">SEO Title</label>
+                        {{ form.meta_title }}
+                        {% if form.meta_title.errors %}
+                            <div class="error-message">{{ form.meta_title.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.meta_description.id_for_label }}">SEO Description</label>
+                        {{ form.meta_description }}
+                        {% if form.meta_description.errors %}
+                            <div class="error-message">{{ form.meta_description.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {# Form Actions #}
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">Save Product</button>
+                    <a href="{% url 'FWapp:product_list' %}" class="btn btn-outline btn-lg ">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% elif action == 'edit' %}
+<section class="product-form-section">
+    <div class="container">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Edit Product</h2>
+                <p>Update product details below</p>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data" class="product-form">
+                {% csrf_token %}
+
+                {# Basic Information #}
+                <div class="form-section">
+                    <h3>Basic Information</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.name.id_for_label }}">Product Name *</label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                                <div class="error-message">{{ form.name.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.sku.id_for_label }}">SKU *</label>
+                            {{ form.sku }}
+                            {% if form.sku.errors %}
+                                <div class="error-message">{{ form.sku.errors }}</div>
+                            {% endif %}
+                            <small class="form-help">{{ form.sku.help_text }}</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.category.id_for_label }}">Category *</label>
+                        <div class="category-select-wrapper">
+                            {{ form.category }}
+                            <button type="button" class="btn-add-category" id="addCategoryBtn" title="Add New Category">
+                                ➕
+                            </button>
+                        </div>
+                        {% if form.category.errors %}
+                            <div class="error-message">{{ form.category.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.short_description.id_for_label }}">Short Description</label>
+                        {{ form.short_description }}
+                        {% if form.short_description.errors %}
+                            <div class="error-message">{{ form.short_description.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.description.id_for_label }}">Description *</label>
+                        {{ form.description }}
+                        {% if form.description.errors %}
+                            <div class="error-message">{{ form.description.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {# Pricing #}
+                <div class="form-section">
+                    <h3>Pricing</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.price.id_for_label }}">Price *</label>
+                            {{ form.price }}
+                            {% if form.price.errors %}
+                                <div class="error-message">{{ form.price.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.compare_price.id_for_label }}">Compare Price (Original)</label>
+                            {{ form.compare_price }}
+                            {% if form.compare_price.errors %}
+                                <div class="error-message">{{ form.compare_price.errors }}</div>
+                            {% endif %}
+                            <small class="form-help">{{ form.compare_price.help_text }}</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.cost_price.id_for_label }}">Cost Price</label>
+                            {{ form.cost_price }}
+                            {% if form.cost_price.errors %}
+                                <div class="error-message">{{ form.cost_price.errors }}</div>
+                            {% endif %}
+                            <small class="form-help">{{ form.cost_price.help_text }}</small>
+                        </div>
+                    </div>
+                </div>
+
+                {# Inventory #}
+                <div class="form-section">
+                    <h3>Inventory</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.stock_quantity.id_for_label }}">Stock Quantity *</label>
+                            {{ form.stock_quantity }}
+                            {% if form.stock_quantity.errors %}
+                                <div class="error-message">{{ form.stock_quantity.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label>
+                                {{ form.is_in_stock }}
+                                In Stock
+                            </label>
+                            {% if form.is_in_stock.errors %}
+                                <div class="error-message">{{ form.is_in_stock.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                            {# Current Images #}
+                    {% if product %}
+                    <div class="form-section">
+                        <h3>Current Product Images</h3>
+
+                        {% if product.images.all %}
+                        <div class="current-images">
+                            {% for image in product.images.all %}
+                            <div class="image-item">
+                                <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }}">
+                                <small>{% if image.is_primary %}Primary{% endif %}</small>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p class="text-muted">No images uploaded yet.</p>
+                        {% endif %}
+                    </div>
+
+                    {# 🔁 Replace Images Upload #}
+                    <div class="form-section">
+                        <h3>Replace Product Images</h3>
+                        <input
+                            type="file"
+                            name="images"
+                            multiple
+                            accept="image/*"
+                            class="form-control"
+                        >
+                    </div>
+                    {% endif %}
+
+
+                {% comment %} {# Add New Images #}
+                <div class="form-section">
+                    <h3>Add New Images</h3>
+                    
+                    <div class="form-group">
+                        <label for="id_images">Upload Additional Images</label>
+                        <input type="file" name="images" id="id_images" 
+                               class="form-control" multiple accept="image/*">
+                        <small class="form-help">You can select multiple images to add to existing ones.</small>
+                    </div>
+                </div> {% endcomment %}
+
+                {# Status & SEO #}
+                <div class="form-section">
+                    <h3>Status & SEO</h3>
+                    
+                    <div class="form-row checkbox-row">
+                        <div class="form-group checkbox-group">
+                            <label>
+                                {{ form.is_active }}
+                                Active (Visible to customers)
+                            </label>
+                            {% if form.is_active.errors %}
+                                <div class="error-message">{{ form.is_active.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label>
+                                {{ form.is_featured }}
+                                Featured Product
+                            </label>
+                            {% if form.is_featured.errors %}
+                                <div class="error-message">{{ form.is_featured.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.meta_title.id_for_label }}">SEO Title</label>
+                        {{ form.meta_title }}
+                        {% if form.meta_title.errors %}
+                            <div class="error-message">{{ form.meta_title.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.meta_description.id_for_label }}">SEO Description</label>
+                        {{ form.meta_description }}
+                        {% if form.meta_description.errors %}
+                            <div class="error-message">{{ form.meta_description.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {# Form Actions #}
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">Update Product</button>
+                    <a href="{% url 'FWapp:product_list' %}" class="btn btn-outline btn-lg">Back to Products</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% elif action == 'delete' %}
+<section class="product-delete-section">
+    <div class="container">
+        <div class="delete-container">
+            <div class="delete-header">
+                <h2>Delete Product</h2>
+                <p>Are you sure you want to delete this product?</p>
+            </div>
+
+            <div class="product-preview">
+                <div class="preview-image">
+                    {% if product.images.all %}
+                        {% with product.images.first as first_image %}
+                            <img src="{{ first_image.image.url }}" alt="{{ product.name }}">
+                        {% endwith %}
+                    {% else %}
+                        <div class="image-placeholder">🪑</div>
+                    {% endif %}
+                </div>
+                <div class="preview-info">
+                    <h3>{{ product.name }}</h3>
+                    <p><strong>SKU:</strong> {{ product.sku }}</p>
+                    <p><strong>Category:</strong> {{ product.category.name }}</p>
+                    <p><strong>Price:</strong> ₹{{ product.price }}</p>
+                    <p><strong>Stock:</strong> {{ product.stock_quantity }} units</p>
+                </div>
+            </div>
+
+            <div class="warning-message">
+                <p>⚠️ <strong>Warning:</strong> This action cannot be undone. All product data, including images, will be permanently deleted.</p>
+            </div>
+
+            <form method="POST" class="delete-form">
+                {% csrf_token %}
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-danger btn-lg">Yes, Delete Product</button>
+                    <a href="{% url 'FWapp:product_list' %}" class="btn btn-secondary btn-lg">Back to Products</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+
+{# Category Creation Modal #}
+<div id="categoryModal" class="category-modal">
+    <div class="category-modal-content">
+        <div class="category-modal-header">
+            <h3>Add New Category</h3>
+            <button type="button" class="btn-close-modal" id="closeCategoryModal">&times;</button>
+        </div>
+        
+        <form id="categoryForm" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div id="categoryFormErrors"></div>
+            
+            <div class="category-form-group">
+                <label for="category_name">Category Name *</label>
+                <input type="text" id="category_name" name="name" class="form-control" required>
+            </div>
+            
+            <div class="category-form-group">
+                <label for="category_parent">Parent Category</label>
+                <select id="category_parent" name="parent" class="form-control">
+                    <option value="">None (Top-level category)</option>
+                    {% for cat in form.category.queryset %}
+                        {% if not cat.parent %}
+                        <option value="{{ cat.id }}">{{ cat.name }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="category-form-group">
+                <label for="category_description">Description</label>
+                <textarea id="category_description" name="description" class="form-control" rows="3" placeholder="Category description (optional)"></textarea>
+            </div>
+            
+            <div class="category-form-group">
+                <label for="category_image">Category Image</label>
+                <input type="file" id="category_image" name="image" class="form-control" accept="image/*">
+            </div>
+            
+            <div class="category-form-group">
+                <div class="category-checkbox-group">
+                    <input type="checkbox" id="category_is_active" name="is_active" value="true" checked>
+                    <label for="category_is_active">Active (Visible to customers)</label>
+                </div>
+            </div>
+            
+            <div class="category-form-actions">
+                <button type="button" class="btn btn-outline" id="cancelCategoryBtn">Cancel</button>
+                <button type="submit" class="btn btn-primary">Create Category</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock%}
+{% block extra_js %}
+<script>
+    const CATEGORY_CREATE_URL = "{% url 'FWapp:category_create_ajax' %}";
+    const CATEGORY_SELECT_ID = "{% if form %}{{ form.category.id_for_label }}{% else %}id_category{% endif %}";
+</script>
+<script src="{% static 'js/product.js' %}"></script>
+{% endblock %}

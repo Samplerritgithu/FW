@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payment Failed - FurnitureWala{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+<style>
+.payment-failure-section {
+    padding: var(--spacing-xl) 0;
+    background: linear-gradient(135deg, #f8f6f4 0%, #fafafa 100%);
+    min-height: 60vh;
+}
+
+.payment-failure-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+}
+
+.payment-failure-icon {
+    font-size: 80px;
+    margin-bottom: var(--spacing-lg);
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+.payment-failure-title {
+    color: var(--danger-color);
+    font-size: 2rem;
+    margin-bottom: var(--spacing-md);
+    font-weight: 600;
+}
+
+.payment-failure-message {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-xl);
+    line-height: 1.6;
+}
+
+.payment-failure-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--spacing-xl);
+}
+
+.payment-failure-actions .btn {
+    min-width: 150px;
+    padding: var(--spacing-sm) var(--spacing-lg);
+}
+
+@media (max-width: 768px) {
+    .payment-failure-container {
+        padding: var(--spacing-lg);
+        margin: var(--spacing-md);
+    }
+    
+    .payment-failure-icon {
+        font-size: 60px;
+    }
+    
+    .payment-failure-title {
+        font-size: 1.5rem;
+    }
+    
+    .payment-failure-actions {
+        flex-direction: column;
+    }
+    
+    .payment-failure-actions .btn {
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="payment-failure-section">
+    <div class="container">
+        <div class="payment-failure-container">
+            <div class="payment-failure-icon">❌</div>
+            <h2 class="payment-failure-title">Payment Failed</h2>
+            <p class="payment-failure-message">
+                {{ error_message|default:"We're sorry, but your payment could not be processed. Please try again or contact support if the problem persists." }}
+            </p>
+            
+            <div class="payment-failure-actions">
+                <a href="{% url 'FWapp:checkout' %}" class="btn btn-primary">
+                    Try Again
+                </a>
+                <a href="{% url 'FWapp:cart' %}" class="btn btn-outline">
+                    Back to Cart
+                </a>
+                <a href="{% url 'FWapp:home' %}" class="btn btn-outline">
+                    Continue Shopping
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

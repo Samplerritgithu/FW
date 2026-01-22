@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/order.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="orders-container">
+    <h2>My Orders</h2>
+
+    {% for order in orders %}
+    <div class="order-card">
+        <div class="order-header">
+            <span>Order #{{ order.order_number }}</span>
+            <span class="status {{ order.status }}">{{ order.status|title }}</span>
+        </div>
+
+        <ul class="order-items">
+            {% for item in order.items.all %}
+            <li>
+                {{ item.product.name }}
+                × {{ item.quantity }}
+                <span>₹{{ item.price }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <div class="order-footer">
+            <strong>Total: ₹{{ order.total }}</strong>
+            <span>{{ order.created_at|date:"d M Y" }}</span>
+        </div>
+    </div>
+    {% empty %}
+    <p>No orders yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

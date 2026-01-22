@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - Premium Furniture Store{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <h1>About FurnitureWorld</h1>
+        <p>Crafting comfort, style, and quality for modern living</p>
+    </div>
+</section>
+
+<section class="about-content">
+    <div class="container">
+
+        <!-- Our Story -->
+        <div class="content-section with-image">
+            <div class="content-text">
+                <h2>Our Story</h2>
+                <p>
+                    FurnitureWorld was founded with a clear vision — to redefine how people experience furniture.
+                    What began as a small initiative driven by craftsmanship and passion has grown into a trusted
+                    destination for premium furniture solutions.
+                </p>
+                <p>
+                    We believe furniture is more than just utility. It reflects lifestyle, comfort, and personality.
+                    Every product we create is thoughtfully designed to bring warmth, functionality, and elegance
+                    into your living spaces.
+                </p>
+            </div>
+            <div class="content-image">
+                <img src="{% static 'images/31.png' %}" alt="Our Story">
+            </div>
+        </div>
+
+        <!-- Mission & Vision -->
+        <div class="content-section with-image reverse">
+            <div class="content-text">
+                <h2>Our Mission & Vision</h2>
+                <p>
+                    <strong>Our Mission</strong> is to deliver high-quality, durable, and aesthetically pleasing furniture
+                    that enhances everyday living, while maintaining affordability and exceptional customer service.
+                </p>
+                <p>
+                    <strong>Our Vision</strong> is to become a leading furniture brand recognized for innovation,
+                    craftsmanship, and trust — creating spaces people love to live and work in.
+                </p>
+            </div>
+            <div class="content-image">
+                <img src="{% static 'images/35.png' %}" alt="Mission and Vision">
+            </div>
+        </div>
+
+        <!-- What We Offer -->
+        <div class="content-section with-image">
+            <div class="content-text">
+                <h2>What We Offer</h2>
+                <ul class="about-list">
+                    <li>Premium home and office furniture collections</li>
+                    <li>Modern, classic, and customized designs</li>
+                    <li>High-quality materials and durable construction</li>
+                    <li>Transparent pricing with no compromise on quality</li>
+                    <li>Reliable delivery and dedicated customer support</li>
+                </ul>
+            </div>
+            <div class="content-image">
+                <img src="{% static 'images/36.png' %}" alt="Our Furniture Collection">
+            </div>
+        </div>
+
+        <!-- Core Values -->
+        <div class="content-section with-image reverse">
+            <div class="content-text">
+                <h2>Our Core Values</h2>
+                <p>
+                    Our values guide everything we do — from design and manufacturing to customer relationships.
+                </p>
+                <ul class="about-list">
+                    <li><strong>Quality First:</strong> We never compromise on materials or craftsmanship.</li>
+                    <li><strong>Customer Trust:</strong> Long-term relationships matter more than short-term sales.</li>
+                    <li><strong>Design Excellence:</strong> Every piece is thoughtfully designed for modern living.</li>
+                    <li><strong>Sustainability:</strong> Responsible sourcing and eco-conscious practices.</li>
+                </ul>
+            </div>
+            <div class="content-image">
+                <img src="{% static 'images/33.png' %}" alt="Our Values">
+            </div>
+        </div>
+
+        <!-- Our Team -->
+        <div class="content-section with-image">
+            <div class="content-text">
+                <h2>Our Team</h2>
+                <p>
+                    Behind FurnitureWorld is a team of skilled designers, craftsmen, and customer-centric professionals.
+                    Together, we work with one goal — to deliver furniture that exceeds expectations.
+                </p>
+                <p>
+                    From concept to delivery, our team ensures that every detail meets our quality standards and your satisfaction.
+                </p>
+            </div>
+            <div class="content-image">
+                <img src="{% static 'images/36.jpg' %}" alt="Our Team">
+            </div>
+        </div>
+
+        <!-- Why Choose Us -->
+        <div class="content-section with-image reverse">
+            <div class="content-text">
+                <h2>Why Choose FurnitureWorld</h2>
+                <ul class="about-list">
+                    <li>Trusted by hundreds of satisfied customers</li>
+                    <li>Carefully curated and quality-checked products</li>
+                    <li>Modern designs tailored to Indian homes</li>
+                    <li>Dedicated after-sales support</li>
+                </ul>
+            </div>
+            <div class="content-image">
+                <img src="{% static 'images/38.jpg' %}" alt="Why Choose Us">
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

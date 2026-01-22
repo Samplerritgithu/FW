@@ -1,0 +1,60 @@
+# ============================================================================
+# FurnitureWorld - Python Dependencies
+# ============================================================================
+# Django ecommerce platform for furniture retail
+# Use: pip install -r requirements.txt
+
+# Django Framework
+Django>=5.2,<5.3
+
+# Database (PostgreSQL for production)
+psycopg2-binary>=2.9.9  # PostgreSQL adapter
+
+# Image Processing
+Pillow>=10.0.0  # Required for ImageField
+
+# HTTP Requests (for WhatsApp API)
+requests>=2.31.0
+
+# ============================================================================
+# Optional Dependencies for Production
+# ============================================================================
+
+# Static file serving
+whitenoise>=6.5.0  # Serve static files in production
+
+# Environment variables
+# python-decouple>=3.8  # Manage settings via .env
+
+# Payment Gateway
+razorpay>=1.4.1  # Razorpay payment integration (India)
+# stripe>=7.0.0  # Stripe payment integration
+
+# Email
+# django-anymail>=10.2  # Email service provider integration
+
+# Performance & Caching
+# django-redis>=5.4.0  # Redis cache backend
+# redis>=5.0.0
+
+# Security
+# django-cors-headers>=4.3.0  # CORS handling
+# django-csp>=3.7  # Content Security Policy
+
+# Monitoring & Error Tracking
+# sentry-sdk>=1.40.0  # Error tracking
+
+# Development Tools
+# django-debug-toolbar>=4.2.0  # Debug toolbar for development
+# django-extensions>=3.2.3  # Useful Django extensions
+
+# Testing
+# pytest>=7.4.0  # Testing framework
+# pytest-django>=4.7.0  # Django plugin for pytest
+# coverage>=7.4.0  # Code coverage
+
+# Code Quality
+# black>=23.12.0  # Code formatter
+# flake8>=7.0.0  # Linting
+# isort>=5.13.0  # Import sorting
+

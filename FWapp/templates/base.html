@@ -1,0 +1,265 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"  integrity="sha512-papNMk9U8Y7QJ8V+RZpR2g...snipped..."  crossorigin="anonymous"  referrerpolicy="no-referrer"/>
+
+    
+    {# SEO Meta Tags #}
+    <title>{% block title %}{{ page_title|default:"Premium Furniture Store" }}{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Premium furniture for your home. Explore sofas, beds, tables, chairs and more. Quality furniture at affordable prices.{% endblock %}">
+    <meta name="keywords" content="furniture, home furniture, office furniture, sofa, bed, table, chair">
+    
+    {# Open Graph / Social Media Meta Tags #}
+    <meta property="og:title" content="{% block og_title %}{{ page_title|default:'Premium Furniture Store' }}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Premium furniture for your home{% endblock %}">
+    <meta property="og:type" content="website">
+
+    
+    {# CSS Stylesheets #}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    
+    {# Additional page-specific CSS #}
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {# ======================================================================== #}
+    {# HEADER & NAVIGATION #}
+    {# ======================================================================== #}
+    <header class="header">
+        {# Top Bar - Contact Info & User Links #}
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="contact-info">
+                        <span>📞 +91-1234567890</span>
+                        <span>✉️ support@furniturestore.com</span>
+                    </div>
+                    <div class="user-links">
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'FWapp:profile' %}">My Account</a>
+                            <a href="{% url 'FWapp:orders' %}">Orders</a>
+                            <a href="{% url 'FWapp:login' %}">Logout</a>
+                        {% else %}
+                            <a href="{% url 'FWapp:login' %}">Login</a>
+                            <a href="{% url 'FWapp:register' %}">Register</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        {# Main Navigation #}
+        <nav class="main-nav">
+            <div class="container">
+                <div class="nav-content">
+                    <div class="logo">
+                        <a href="{% url 'FWapp:home' %}">
+                            <h1>🪑 FurnitureWalas</h1>
+                        </a>
+                    </div>
+                    
+                    <ul class="nav-menu">
+                        <li><a href="{% url 'FWapp:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+                        <li><a href="{% url 'FWapp:product_list' %}" class="{% if 'product' in request.path %}active{% endif %}">Products</a></li>
+                          <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">Categories</a>
+                  <ul class="dropdown-menu">
+                    <li>
+                        <a href="{% url 'FWapp:category_products' 'sofas' %}" 
+                        class="{% if request.resolver_match.url_name == 'category_products' and request.resolver_match.kwargs.slug == 'sofas' %}active{% endif %}">
+                        Sofas & Couches
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'FWapp:category_products' 'beds' %}" 
+                        class="{% if request.resolver_match.url_name == 'category_products' and request.resolver_match.kwargs.slug == 'beds' %}active{% endif %}">
+                        Beds & Mattresses
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'FWapp:category_products' 'dining' %}" 
+                        class="{% if request.resolver_match.url_name == 'category_products' and request.resolver_match.kwargs.slug == 'dining' %}active{% endif %}">
+                        Dining Tables
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'FWapp:category_products' 'chairs' %}" 
+                        class="{% if request.resolver_match.url_name == 'category_products' and request.resolver_match.kwargs.slug == 'chairs' %}active{% endif %}">
+                        Chairs & Seating
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'FWapp:category_products' 'storage' %}" 
+                        class="{% if request.resolver_match.url_name == 'category_products' and request.resolver_match.kwargs.slug == 'storage' %}active{% endif %}">
+                        Storage & Cabinets
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'FWapp:category_products' 'others' %}" 
+                        class="{% if request.resolver_match.url_name == 'category_products' and request.resolver_match.kwargs.slug == 'others' %}active{% endif %}">
+                        Other Furniture
+                        </a>
+                    </li>
+                </ul>
+
+                </li>
+                        <li><a href="{% url 'FWapp:about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
+                        <li><a href="{% url 'FWapp:contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
+                    </ul>
+                    
+                    <div class="header-actions">
+                        <a href="#" class="icon-btn" title="Search">
+                            🔍
+                        </a>
+                        <a href="{% url 'FWapp:wishlist' %}" class="icon-btn" title="Wishlist">
+                            ❤️ <span class="badge">{{ wishlist_count }}</span>
+                        </a>
+                        <a href="{% url 'FWapp:cart' %}" class="icon-btn" title="Cart">
+                            🛒 <span class="badge">{{ cart_count }}</span>
+                        </a>
+                    </div>
+                    
+                    {# Mobile Menu Toggle #}
+                    <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                        ☰
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    {# ======================================================================== #}
+    {# MAIN CONTENT AREA #}
+    {# ======================================================================== #}
+    <main class="main-content">
+        {# Page-specific content goes here #}
+        {% block content %}
+        {% endblock %}
+    </main>
+    
+    {# ======================================================================== #}
+    {# FOOTER #}
+    {# ======================================================================== #}
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                {# Company Info #}
+                <div class="footer-section">
+                    <h2>🪑 FurnitureWalas
+
+
+                    </h2>
+                    <p>Premium furniture for modern living. Transform your space with our curated collection of stylish and comfortable furniture.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook">📘</a>
+                        <a href="#" title="Instagram">📷</a>
+                        <a href="#" title="Twitter">🐦</a>
+                        <a href="#" title="Pinterest">📌</a>
+                    </div>
+                </div>
+                
+                {# Quick Links #}
+                <div class="footer-section">
+                    <h2>Quick Links</h2>
+                    <ul>
+                        <li><a href="{% url 'FWapp:home' %}">Home</a></li>
+                        <li><a href="{% url 'FWapp:product_list' %}">All Products</a></li>
+                        <li><a href="{% url 'FWapp:about' %}">About Us</a></li>
+                        <li><a href="{% url 'FWapp:contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+                
+                {# Customer Service #}
+                <div class="footer-section">
+                    <h2>Customer Service</h2>
+                    <ul>
+                        <li><a href="#">Shipping & Delivery</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">Warranty Information</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                
+                {# Newsletter #}
+                <div class="footer-section">
+                    <h2>Stay Connected</h2>
+                    <p>Subscribe to get special offers and updates</p>
+                    <form class="newsletter-form" method="post">
+                        {% csrf_token %}
+                        <input type="email" name="email" placeholder="Your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            {# Copyright #}
+            <div class="footer-bottom">
+                <p>&copy; 2026 FurnitureWorld. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    {# ======================================================================== #}
+    {# JAVASCRIPT #}
+    {# ======================================================================== #}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+<script src="{% static 'js/main.js' %}" defer></script>
+<script>
+    // Wait for DOM to be ready
+    document.addEventListener('DOMContentLoaded', function() {
+        // Configure toastr
+        if (typeof toastr !== 'undefined') {
+            toastr.options = {
+                "closeButton": true,
+                "debug": false,
+                "newestOnTop": true,
+                "progressBar": true,
+                "positionClass": "toast-top-right",
+                "preventDuplicates": false,
+                "onclick": null,
+                "showDuration": "300",
+                "hideDuration": "1000",
+                "timeOut": "3000",
+                "extendedTimeOut": "1000",
+                "showEasing": "swing",
+                "hideEasing": "linear",
+                "showMethod": "fadeIn",
+                "hideMethod": "fadeOut"
+            };
+
+            // Convert Django messages to toastr notifications
+            {% if messages %}
+                {% for message in messages %}
+                    {% if message.tags == 'success' %}
+                        toastr.success("{{ message|escapejs }}", "Success");
+                    {% elif message.tags == 'error' %}
+                        toastr.error("{{ message|escapejs }}", "Error");
+                    {% elif message.tags == 'warning' %}
+                        toastr.warning("{{ message|escapejs }}", "Warning");
+                    {% elif message.tags == 'info' %}
+                        toastr.info("{{ message|escapejs }}", "Info");
+                    {% else %}
+                        toastr.info("{{ message|escapejs }}");
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+        }
+    });
+</script>
+    
+    {# Additional page-specific JavaScript #}
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
+

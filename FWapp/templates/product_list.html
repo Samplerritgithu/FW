@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}All Products - Premium Furniture Store{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/product_list.css' %}">
+{% endblock %}
+
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <div>
+            <div>
+                <h1>All Products</h1>
+                <p>Browse our complete furniture collection</p>
+            </div>
+            {% if is_seller %}
+            <a href="{% url 'FWapp:product_create' %}" class="btn btn-primary">
+                ➕ Add Product
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="products-listing">
+    <div class="container">
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <a href="{% url 'FWapp:product_detail' product.slug %}"
+                   class="product-quickview-trigger"
+                   data-detail-url="{% url 'FWapp:product_detail_json' product.slug %}">
+                    <div class="product-image">
+                        {% if product.images.all %}
+                            {% with product.images.first as first_image %}
+                                <img src="{{ first_image.image.url }}" alt="{{ first_image.alt_text|default:product.name }}">
+                            {% endwith %}
+                        {% else %}
+                            <div class="image-placeholder">🪑</div>
+                        {% endif %}
+                    </div>
+                    <div class="product-info">
+                        <h3>{{ product.name }}</h3>
+                        <p>{{ product.category.name }}</p>
+                        <div class="product-price">
+                            <span class="current-price">₹{{ product.price }}</span>
+                        </div>
+                    </div>
+                </a>
+                
+                {% if is_seller %}
+                <div class="product-actions">
+                    <a href="{% url 'FWapp:product_edit' product.slug %}" class="btn btn-sm btn-secondary">✏️</a>
+                    <a href="{% url 'FWapp:product_delete' product.slug %}" class="btn btn-sm btn-danger">🗑️</a>
+                </div>
+                {% endif %}
+                {% if is_customer %}
+                    <div class="product-actions">
+                        <a href="{% url 'FWapp:add_cart' product.slug %}"
+                        class="btn btn-sm btn-primary"
+                        data-url="{% url 'FWapp:add_cart' product.slug %}">
+                            Add to Cart
+                        </a>
+
+                        <a href="{% url 'FWapp:add_wishlist' product.slug %}"
+                        class="btn btn-sm btn-outline-danger"
+                         data-url="{% url 'FWapp:add_wishlist' product.slug %}">
+                            Wishlist
+                        </a>
+                    </div>
+                    {% endif %}
+
+            </div>
+            {% empty %}
+            <p>No products available yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{# Quick View Modal #}
+<div id="productQuickViewModal" class="pqv-modal" aria-hidden="true">
+    <div class="pqv-overlay" data-close="true"></div>
+    <div class="pqv-dialog" role="dialog" aria-modal="true" aria-labelledby="pqvTitle">
+        <button type="button" class="pqv-close" data-close="true" aria-label="Close">&times;</button>
+
+        <div class="pqv-body">
+            <div class="pqv-image">
+                <img id="pqvImage" src="" alt="" />
+            </div>
+
+            <div class="pqv-details">
+                <h2 id="pqvTitle" class="pqv-title"></h2>
+                <p id="pqvCategory" class="pqv-meta"></p>
+                <p id="pqvSku" class="pqv-meta"></p>
+                <div class="pqv-price">
+                    <span id="pqvPrice" class="pqv-price-current"></span>
+                    <span id="pqvComparePrice" class="pqv-price-compare"></span>
+                    <span id="pqvDiscount" class="pqv-discount"></span>
+                </div>
+                <div class="pqv-desc">
+                    <p id="pqvShortDesc"></p>
+                    <p id="pqvDesc"></p>
+                </div>
+                <div class="pqv-stock" id="pqvStock"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/product_list.js' %}" defer></script>
+{% endblock %}
